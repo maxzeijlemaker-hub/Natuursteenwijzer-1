@@ -97,9 +97,17 @@ p  { color: var(--ink-soft); }
 .hero-video__title .l1 { transform: translateX(-6%); }
 .hero-video__title .l2 { transform: translateX(22%); }
 .hero-video__content p { color: #fff; font-weight: 300; font-size: clamp(1.05rem, 1.5vw, 1.35rem); line-height: 1.45; max-width: 700px; margin: clamp(2.5rem, 7vh, 5rem) auto clamp(2rem, 5vh, 3.5rem); }
-.hero-video__buttons { display: flex; justify-content: center; gap: clamp(1.5rem, 5vw, 7rem); flex-wrap: wrap; }
-.btn-white { display: inline-flex; align-items: center; justify-content: center; width: 290px; padding: 1rem 1.6rem; background: #fff; color: #2b2b2b; font-weight: 300; font-size: 1.2rem; border-radius: 1px; transition: background .25s, color .25s; }
+.hero-video__buttons { display: flex; justify-content: center; gap: clamp(1.5rem, 4vw, 4.5rem); flex-wrap: wrap; }
+.btn-white { display: inline-flex; align-items: center; justify-content: center; min-width: 290px; height: 3.75rem; white-space: nowrap; padding: 0 2rem; background: #fff; color: #2b2b2b; font-weight: 300; font-size: 1.2rem; border-radius: 1px; transition: background .25s, color .25s; }
 .btn-white:hover { background: var(--accent); color: #000; }
+.hero-video__buttons { align-items: center; }
+.hero-contact { display: flex; gap: .75rem; }
+.btn-white svg { width: 26px; height: 26px; flex-shrink: 0; }
+.btn-white--wa { min-width: 0; gap: .7rem; padding: 0 1.8rem; }
+.btn-white--wa svg { color: #25d366; transition: color .25s; }
+.btn-white--wa:hover svg { color: #000; }
+.btn-icon { min-width: 0; width: 3.75rem; padding: 0; }
+.btn-icon svg { width: 24px; height: 24px; }
 
 /* ---------- Intro (beeld + tekst) ---------- */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
@@ -225,6 +233,11 @@ td:first-child { font-weight: 700; }
   .hero-video__title .l1, .hero-video__title .l2 { transform: none; }
   .hero-video__title { letter-spacing: .01em; font-size: clamp(2.4rem, 11vw, 4rem); }
   .btn-white { width: 100%; max-width: 320px; }
+  .hero-video__buttons { flex-direction: column; gap: .75rem; }
+  .hero-contact { width: 100%; max-width: 320px; }
+  .hero-contact .btn-white--wa { flex: 1; }
+  .hero-contact .btn-icon { width: 3.75rem; flex-shrink: 0; }
+  .btn-white { min-width: 0; padding: 0 1.2rem; }
   .split, .contact-grid { grid-template-columns: 1fr; }
   .cards, .reviews, .guarantee { grid-template-columns: 1fr; }
   .features { grid-template-columns: 1fr 1fr; }
