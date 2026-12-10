@@ -92,7 +92,7 @@ EN = {
 "Amsterdam en omstreken, verder op aanvraag": "Amsterdam and surroundings, further on request",
 "Voornaam *": "First name *",
 "Achternaam *": "Last name *",
-"Welke behandeling zoekt u?": "Which treatment are you looking for?",
+"Welke behandeling zoekt u?": "Which treatment?",
 "Herstellen (scheuren, gaten)": "Restoring (cracks, holes)",
 "Impregneren / beschermen": "Sealing / protecting",
 "Coaten": "Coating",

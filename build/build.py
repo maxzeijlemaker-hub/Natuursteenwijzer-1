@@ -551,15 +551,19 @@ contact = head("Contact | Natuursteenwijzer","Neem contact op met Natuursteenwij
         <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a>
         <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.5V21h2.9Z"/></svg></a>
       </div>
-      <dl class="contact-hero__details">
-        <div><dt>Adres</dt><dd>{ADRES1}, {ADRES2}</dd></div>
-        <div><dt>Werkgebied</dt><dd>Amsterdam en omstreken, verder op aanvraag</dd></div>
-      </dl>
     </div>
     <div class="contact-card">
       <h2>Vraag uw gratis offerte aan</h2>
       <p class="contact-card__intro">Laat uw gegevens achter. We nemen contact op en plannen een bezoek met proefvlak.</p>{FORM}
     </div>
+  </div>
+</section>
+<section class="contact-strip">
+  <div class="container">
+    <dl class="contact-hero__details">
+      <div><dt>Adres</dt><dd>{ADRES1}, {ADRES2}</dd></div>
+      <div><dt>Werkgebied</dt><dd>Amsterdam en omstreken, verder op aanvraag</dd></div>
+    </dl>
   </div>
 </section>
 </main>
