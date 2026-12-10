@@ -15,6 +15,12 @@ js/main.js               Mobiel menu, slider, scroll-animaties, formulier
 images/                  Tijdelijke steen-texturen (vervangen door echte foto's)
 ```
 
+## Talen en bouwscript
+
+- Nederlands staat in de hoofdmap, Engels in `en/`. Bezoekers wisselen met de ronde vlag-knop in de header.
+- Alle pagina's worden gegenereerd met `python3 build/build.py`. De Nederlandse teksten staan in `build/build.py`, de Engelse vertalingen in `build/en_dict.py`.
+- Pas teksten dus aan in het bouwscript, niet direct in de HTML, anders worden ze bij de volgende run overschreven.
+
 ## Huisstijl
 
 - **Logo**: `images/logo.png` (zwart, voor lichte achtergronden) en `images/logo-wit.png` (voor de zwarte footer). Favicon: `images/favicon.png`.

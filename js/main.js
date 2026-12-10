@@ -10,6 +10,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Taalkeuze
+  const lang = document.querySelector(".lang");
+  if (lang) {
+    const btn = lang.querySelector(".lang__btn");
+    const setOpen = (o) => { lang.classList.toggle("open", o); btn.setAttribute("aria-expanded", o); };
+    btn.addEventListener("click", (e) => { e.stopPropagation(); setOpen(!lang.classList.contains("open")); });
+    document.addEventListener("click", (e) => { if (!lang.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+  }
+
   // Hero-video: pauzeren voor bezoekers die minder beweging willen
   const video = document.querySelector(".hero-video__media");
   if (video) {
@@ -82,8 +92,8 @@ document.addEventListener("DOMContentLoaded", () => {
         if (res.ok) {
           form.reset();
           document.querySelector(".form-success").style.display = "block";
-        } else { alert("Er ging iets mis. Probeer het later opnieuw of bel ons."); }
-      } catch { alert("Er ging iets mis. Probeer het later opnieuw of bel ons."); }
+        } else { alert(document.documentElement.lang === "en" ? "Something went wrong. Please try again later or call us." : "Er ging iets mis. Probeer het later opnieuw of bel ons."); }
+      } catch { alert(document.documentElement.lang === "en" ? "Something went wrong. Please try again later or call us." : "Er ging iets mis. Probeer het later opnieuw of bel ons."); }
     });
   }
 
