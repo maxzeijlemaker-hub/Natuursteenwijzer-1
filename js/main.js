@@ -20,6 +20,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Reviews-slider
+  const track = document.querySelector(".kiyoh__track");
+  document.querySelectorAll(".kiyoh__btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const card = track.querySelector(".kcard");
+      const step = card ? card.getBoundingClientRect().width + 24 : 300;
+      track.scrollBy({ left: step * Number(btn.dataset.dir), behavior: "smooth" });
+    });
+  });
+
   // Elementen laten infaden bij scrollen
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });

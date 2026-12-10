@@ -109,6 +109,33 @@ p  { color: var(--ink-soft); }
 .btn-icon { min-width: 0; width: 3.75rem; padding: 0; }
 .btn-icon svg { width: 24px; height: 24px; }
 
+/* ---------- Kiyoh-reviews (onder de hero) ---------- */
+.kiyoh { padding: clamp(3rem, 6vw, 5rem) 0; background: var(--bg); }
+.kiyoh__inner { width: min(1640px, 84%); margin: 0 auto; display: grid; grid-template-columns: 260px 1fr; gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+.kiyoh__score { display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; }
+.kiyoh__label { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+.kiyoh__num { font-family: var(--head); font-weight: 700; font-size: 5rem; line-height: 1; letter-spacing: -.02em; }
+.kiyoh__stars { color: var(--ink-soft); font-size: .9rem; }
+.kiyoh__meta { color: var(--ink-soft); font-size: .95rem; line-height: 1.5; margin-top: .3rem; }
+.kiyoh__meta strong { color: var(--ink); }
+.kiyoh__score:hover .kiyoh__meta strong { text-decoration: underline; }
+.kiyoh__slider { min-width: 0; }
+.kiyoh__track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3rem) / 3); gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: .25rem; }
+.kiyoh__track::-webkit-scrollbar { display: none; }
+.kcard { scroll-snap-align: start; border: 1px solid var(--line); padding: 1.8rem; display: flex; flex-direction: column; background: #fff; }
+.kcard__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.kcard__score { background: var(--accent); font-weight: 700; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; font-size: 1rem; }
+.kcard__stars { font-size: .78rem; color: var(--ink-soft); }
+.kcard h3 { font-size: 1.05rem; margin-bottom: .5rem; }
+.kcard p { font-size: .95rem; flex: 1; }
+.kcard footer { margin-top: 1.2rem; font-size: .85rem; color: var(--ink-soft); }
+.kcard footer strong { color: var(--ink); }
+.kcard footer span { display: block; font-size: .78rem; margin-top: .15rem; }
+.kiyoh__nav { display: flex; align-items: center; gap: .6rem; margin-top: 1.5rem; }
+.kiyoh__btn { width: 44px; height: 44px; border: 1px solid var(--ink); background: #fff; cursor: pointer; font-size: 1rem; transition: background .2s; }
+.kiyoh__btn:hover { background: var(--accent); border-color: var(--accent); }
+.kiyoh__nav .link-arrow { margin-left: auto; }
+
 /* ---------- Intro (beeld + tekst) ---------- */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
 .split img, .split .img { width: 100%; aspect-ratio: 4/5; object-fit: cover; background-size: cover; }
@@ -218,6 +245,7 @@ td:first-child { font-weight: 700; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 1100px) {
+  .kiyoh__track { grid-auto-columns: calc((100% - 1.5rem) / 2); }
   .nav { gap: 1.4rem; }
   .nav a { font-size: 1rem; }
   .header-phone { margin-left: 1.5rem; font-size: 1rem; }
@@ -225,6 +253,12 @@ td:first-child { font-weight: 700; }
 @media (max-width: 860px) {
   :root { --header-h: 84px; }
   .header .container { width: 90%; }
+  .kiyoh__inner { grid-template-columns: 1fr; width: 90%; }
+  .kiyoh__score { flex-direction: row; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
+  .kiyoh__label { width: 100%; }
+  .kiyoh__num { font-size: 3.4rem; }
+  .kiyoh__track { grid-auto-columns: 85%; }
+  .kiyoh__nav .link-arrow { font-size: .75rem; }
   .menu-toggle { display: block; }
   .header-phone { display: none; }
   .logo img { height: 24px; }
