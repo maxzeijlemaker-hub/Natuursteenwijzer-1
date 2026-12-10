@@ -30,6 +30,21 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Voor & na schuifvergelijking
+  document.querySelectorAll(".ba").forEach((ba) => {
+    const range = ba.querySelector(".ba__range");
+    const voor = ba.querySelector(".ba__label--voor");
+    const na = ba.querySelector(".ba__label--na");
+    const update = () => {
+      const v = Number(range.value);
+      ba.style.setProperty("--pos", v + "%");
+      voor.style.opacity = v < 15 ? 0 : 1;
+      na.style.opacity = v > 85 ? 0 : 1;
+    };
+    range.addEventListener("input", update);
+    update();
+  });
+
   // Elementen laten infaden bij scrollen
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });

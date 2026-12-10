@@ -136,6 +136,24 @@ p  { color: var(--ink-soft); }
 .kiyoh__btn:hover { background: var(--accent); border-color: var(--accent); }
 .kiyoh__nav .link-arrow { margin-left: auto; }
 
+/* ---------- Voor & na (schuifvergelijking) ---------- */
+.voorna__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.voorna__text p { margin-bottom: 1.5rem; }
+.voorna__meta { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1.5rem; margin-bottom: 2rem; font-size: .95rem; }
+.voorna__meta dt { font-weight: 700; }
+.voorna__meta dd { color: var(--ink-soft); }
+.ba { position: relative; aspect-ratio: 850 / 1130; max-height: 82vh; justify-self: center; width: 100%; max-width: 620px; border-radius: 22px; overflow: hidden; user-select: none; background: #ddd; box-shadow: 0 20px 50px rgba(0,0,0,.12); }
+.ba__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.ba__before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.ba__label { position: absolute; top: 1.2rem; padding: .45rem 1.1rem; border-radius: 999px; font-weight: 700; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; pointer-events: none; transition: opacity .2s; }
+.ba__label--voor { left: 1.2rem; background: #000; color: #fff; }
+.ba__label--na { right: 1.2rem; background: var(--accent); color: #000; }
+.ba__line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: #fff; pointer-events: none; }
+.ba__handle { position: absolute; top: 50%; left: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 4px 16px rgba(0,0,0,.2); color: #000; }
+.ba__handle svg { width: 28px; height: 28px; }
+.ba__range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; -webkit-appearance: none; appearance: none; }
+.ba__range:focus-visible + * , .ba:focus-within .ba__handle { outline: 3px solid var(--accent); }
+
 /* ---------- Intro (beeld + tekst) ---------- */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
 .split img, .split .img { width: 100%; aspect-ratio: 4/5; object-fit: cover; background-size: cover; }
@@ -272,7 +290,7 @@ td:first-child { font-weight: 700; }
   .hero-contact .btn-white--wa { flex: 1; }
   .hero-contact .btn-icon { width: 3.75rem; flex-shrink: 0; }
   .btn-white { min-width: 0; padding: 0 1.2rem; }
-  .split, .contact-grid { grid-template-columns: 1fr; }
+  .split, .contact-grid, .voorna__grid { grid-template-columns: 1fr; }
   .cards, .reviews, .guarantee { grid-template-columns: 1fr; }
   .features { grid-template-columns: 1fr 1fr; }
   .form { grid-template-columns: 1fr; }
