@@ -6,7 +6,12 @@ ADRES1="Diemerparklaan 52-54"; ADRES2="1087 GM Amsterdam"
 NAV=[("index.html","Home"),("over-ons.html","Wie zijn wij"),("natuursteensoorten.html","Natuursteensoorten"),("ons-werk.html","Ons werk"),("contact.html","Contact")]
 
 def head(title,desc,active):
-    nav="".join(f'<a href="{h}"{" class=\"active\"" if h==active else ""}>{t}</a>' for h,t in NAV)
+    def cls(h):
+        c=[]
+        if h==active: c.append("active")
+        if h=="contact.html": c.append("nav-cta")
+        return f' class="{" ".join(c)}"' if c else ""
+    nav="".join(f'<a href="{h}"{cls(h)}>{t}</a>' for h,t in NAV)
     return f'''<!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -28,7 +33,6 @@ def head(title,desc,active):
   <div class="container">
     <a href="index.html" class="logo"><img src="images/logo.png" alt="Natuursteenwijzer" width="1600" height="200"></a>
     <nav class="nav" aria-label="Hoofdmenu">{nav}</nav>
-    <a href="tel:{PHONE_LINK}" class="header-phone">{PHONE}</a>
 <!--LANG-->
     <button class="menu-toggle" aria-label="Menu openen" aria-expanded="false">&#9776;</button>
   </div>
