@@ -15,6 +15,13 @@ js/main.js               Mobiel menu, slider, scroll-animaties, formulier
 images/                  Tijdelijke steen-texturen (vervangen door echte foto's)
 ```
 
+## Huisstijl
+
+- **Logo**: `images/logo.png` (zwart, voor lichte achtergronden) en `images/logo-wit.png` (voor de zwarte footer). Favicon: `images/favicon.png`.
+- **Kleuren**: zwart `#000000`, wit `#ffffff`, accent-geel `#dddf63`.
+- **Uitgelichte tekst**: zet een stuk tekst tussen `<span class="hl">…</span>`. Op wit krijgt het een gele markeerstreep, op zwart wordt de tekst geel.
+- **Lettertypes**: Poppins Bold (700) voor koppen, Poppins Light (300) voor lopende tekst.
+
 ## Online zetten met GitHub Pages
 
 1. Sleep alle bestanden en mappen naar de hoofdmap van je repository en klik op **Commit changes**.
