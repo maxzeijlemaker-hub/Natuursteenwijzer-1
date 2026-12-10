@@ -10,21 +10,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Hero-slider
-  const slides = document.querySelectorAll(".slide");
-  const counter = document.querySelector(".slide-counter");
-  let current = 0, timer;
-  const show = (i) => {
-    if (!slides.length) return;
-    slides[current].classList.remove("active");
-    current = (i + slides.length) % slides.length;
-    slides[current].classList.add("active");
-    if (counter) counter.textContent = `${current + 1}/${slides.length}`;
-  };
-  const restart = () => { clearInterval(timer); timer = setInterval(() => show(current + 1), 6000); };
-  document.querySelector(".slide-prev")?.addEventListener("click", () => { show(current - 1); restart(); });
-  document.querySelector(".slide-next")?.addEventListener("click", () => { show(current + 1); restart(); });
-  if (slides.length) { show(0); restart(); }
+  // Hero-video: pauzeren voor bezoekers die minder beweging willen
+  const video = document.querySelector(".hero-video__media");
+  if (video) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.removeAttribute("autoplay"); video.pause();
+    } else {
+      video.play().catch(() => {}); // sommige browsers starten pas na interactie; poster blijft dan zichtbaar
+    }
+  }
 
   // Elementen laten infaden bij scrollen
   const io = new IntersectionObserver((entries) => {
