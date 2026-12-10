@@ -387,3 +387,56 @@ td:first-child { font-weight: 700; }
   .gitem--big, .gitem--tall { grid-row: span 2; }
   .features, .steps, .footer-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- Telefoon: toegankelijkheid en gebruiksgemak ---------- */
+.mobile-bar { display: none; }
+#contact-form { scroll-margin-top: calc(var(--header-h) + 1rem); }
+.ba__range { touch-action: pan-y; }
+.kiyoh__track { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.faq summary { min-height: 44px; align-items: center; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 860px) {
+  /* Groter aanraakoppervlak */
+  .menu-toggle { width: 44px; height: 44px; display: grid; place-items: center; margin-right: -8px; font-size: 1.6rem; }
+  .lang__btn { width: 44px; height: 44px; }
+  .lang { margin-right: .4rem; }
+  .nav a { padding: .75rem 1.5rem; font-size: 1.1rem; }
+  .nav a.nav-cta { padding: .75rem 2rem; }
+  .link-arrow { display: inline-block; padding: .7rem 0 .3rem; }
+  .socials a { width: 44px; height: 44px; }
+  .footer li { margin-bottom: 0; }
+  .footer li a { display: inline-block; padding: .55rem 0; }
+  .contact-info dd a, .contact-hero__details dd a { display: inline-block; padding: .5rem 0; }
+  .lang__menu a { padding: .85rem .9rem; }
+  .kiyoh__btn { width: 48px; height: 48px; }
+  .faq summary { font-size: 1rem; padding: .3rem 0; }
+
+  /* Leesbare tekst */
+  .tag { font-size: .8rem; }
+  .form label, .contact-card .form label { font-size: .75rem; }
+  .form-note, .contact-card .form-note { font-size: .8rem; }
+  .contact-hero__details dt, .kiyoh__label, .eyebrow { font-size: .75rem; }
+  .gitem figcaption { font-size: .85rem; }
+
+  /* Geen automatisch inzoomen op iPhone: invulvelden minimaal 16px */
+  .form input, .form select, .form textarea,
+  .contact-card .form input, .contact-card .form select, .contact-card .form textarea { font-size: 16px; }
+  .contact-card .form input, .contact-card .form select { height: 3rem; }
+  .contact-card .form textarea { height: 7rem; }
+  .contact-card .form > div:has(#adres), .contact-card .form > div:has(#onderwerp) { grid-column: 1 / -1; }
+
+  /* Hero vult het scherm, ook met de adresbalk van de browser */
+  .hero-video { height: calc(100svh - var(--header-h)); min-height: 480px; }
+
+  /* Vaste actiebalk onderin */
+  .mobile-bar { display: grid; grid-template-columns: 1fr 1fr 1.4fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; background: #000; padding: .5rem .5rem calc(.5rem + env(safe-area-inset-bottom)); gap: .5rem; box-shadow: 0 -6px 20px rgba(0,0,0,.15); }
+  .mobile-bar__item { display: flex; align-items: center; justify-content: center; gap: .45rem; min-height: 48px; color: #fff; font-weight: 400; font-size: .92rem; border: 1px solid #333; }
+  .mobile-bar__item svg { width: 20px; height: 20px; }
+  .mobile-bar__item--cta { background: var(--accent); border-color: var(--accent); color: #000; font-weight: 700; }
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}

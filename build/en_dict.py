@@ -255,3 +255,5 @@ EN.update({
 "Taal kiezen": "Choose language",
 })
 KEEP |= {"WhatsApp"}
+
+EN.update({"Snel contact":"Quick contact","Bellen":"Call","Gratis offerte":"Free quote"})

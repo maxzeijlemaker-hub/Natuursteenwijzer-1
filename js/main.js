@@ -4,10 +4,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const toggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".nav");
   if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", nav.classList.contains("open"));
-    });
+    const setMenu = (open) => {
+      nav.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", open);
+      toggle.innerHTML = open ? "&times;" : "&#9776;";
+    };
+    toggle.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+    nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
   }
 
   // Taalkeuze
