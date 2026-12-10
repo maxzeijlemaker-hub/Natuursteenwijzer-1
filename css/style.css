@@ -109,6 +109,12 @@ p  { color: var(--ink-soft); }
 .btn-icon { min-width: 0; width: 3.75rem; padding: 0; }
 .btn-icon svg { width: 24px; height: 24px; }
 
+/* ---------- Oppervlakken (steensoorten-pagina) ---------- */
+.surfaces { margin-top: 3rem; text-align: center; }
+.surfaces h3 { margin-bottom: 1rem; }
+.surfaces .card-meta { justify-content: center; }
+.surfaces .tag { font-size: .8rem; padding: .45rem .9rem; background: #fff; }
+
 /* ---------- Kiyoh-reviews (onder de hero) ---------- */
 .kiyoh { padding: clamp(3rem, 6vw, 5rem) 0; background: var(--bg); }
 .kiyoh__inner { width: min(1640px, 84%); margin: 0 auto; display: grid; grid-template-columns: 260px 1fr; gap: clamp(2rem, 4vw, 4rem); align-items: center; }
@@ -226,7 +232,7 @@ p  { color: var(--ink-soft); }
 .form-success { display: none; padding: 1rem; background: var(--bg-alt); border-left: 4px solid var(--accent); }
 
 /* ---------- Partners + garantie ---------- */
-.partners { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem; opacity: .45; }
+.partners { display: flex; justify-content: center; column-gap: 3rem; align-items: center; flex-wrap: wrap; gap: 2rem; opacity: .45; }
 .partners span { font-family: var(--head); font-weight: 700; font-size: 1.1rem; letter-spacing: .14em; text-transform: uppercase; }
 .guarantee { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; text-align: center; }
 .guarantee strong { display: block; font-family: var(--head); font-size: 2.4rem; font-weight: 700; color: var(--ink); width: fit-content; margin: 0 auto .4rem; background: linear-gradient(transparent 55%, var(--accent) 55%); padding: 0 .15em; }
