@@ -155,9 +155,10 @@ p  { color: var(--ink-soft); }
 .ba__range:focus-visible + * , .ba:focus-within .ba__handle { outline: 3px solid var(--accent); }
 
 /* ---------- Ons werk: galerij + lightbox ---------- */
-.gallery { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 260px; gap: 1.2rem; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 280px; grid-auto-flow: dense; gap: 1.2rem; }
 .gitem { position: relative; margin: 0; overflow: hidden; border-radius: 14px; background: #ddd; }
 .gitem--big { grid-column: span 2; grid-row: span 2; }
+.gitem--tall { grid-row: span 2; }
 .gitem__open { all: unset; cursor: zoom-in; position: absolute; inset: 0; display: block; }
 .gitem--video .gitem__open { cursor: pointer; }
 .gitem img, .gitem video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
@@ -317,5 +318,6 @@ td:first-child { font-weight: 700; }
 @media (max-width: 520px) {
   .gallery { grid-template-columns: 1fr; }
   .gitem--big { grid-column: auto; }
+  .gitem--big, .gitem--tall { grid-row: span 2; }
   .features, .steps, .footer-grid { grid-template-columns: 1fr; }
 }
