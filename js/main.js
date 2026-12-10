@@ -45,6 +45,25 @@ document.addEventListener("DOMContentLoaded", () => {
     update();
   });
 
+  // Ons werk: foto's en video's vergroot bekijken
+  const lightbox = document.querySelector(".lightbox");
+  if (lightbox) {
+    const body = lightbox.querySelector(".lightbox__body");
+    const close = () => { lightbox.close(); body.innerHTML = ""; };
+    document.querySelectorAll(".gitem__open").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const { type, src } = btn.dataset;
+        body.innerHTML = type === "video"
+          ? `<video src="${src}" controls autoplay playsinline></video>`
+          : `<img src="${src}" alt="${btn.querySelector("img")?.alt || ""}">`;
+        lightbox.showModal();
+      });
+    });
+    lightbox.querySelector(".lightbox__close").addEventListener("click", close);
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) close(); });
+    lightbox.addEventListener("close", () => { body.innerHTML = ""; });
+  }
+
   // Elementen laten infaden bij scrollen
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });

@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/werkwijze.html", "destination": "/ons-werk.html", "permanent": true },
+    { "source": "/werkwijze", "destination": "/ons-werk.html", "permanent": true }
+  ]
+}
