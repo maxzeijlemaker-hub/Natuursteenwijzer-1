@@ -17,7 +17,9 @@ def head(title,desc,active):
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#f4f4f4">
+  <meta name="theme-color" content="#f4f4f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+  <script>(function(){{var t;try{{t=localStorage.getItem("nsw-theme")}}catch(e){{}}if(t!=="dark"&&t!=="light"){{t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}}document.documentElement.setAttribute("data-theme",t)}})();</script>
   <title>{title}</title>
   <meta name="description" content="{desc}">
   <link rel="icon" href="images/favicon.png" type="image/png">
@@ -32,8 +34,12 @@ def head(title,desc,active):
 
 <header class="header">
   <div class="container">
-    <a href="index.html" class="logo"><img src="images/logo.png" alt="Natuursteenwijzer" width="1600" height="200"></a>
+    <a href="index.html" class="logo"><img class="logo__light" src="images/logo.png" alt="Natuursteenwijzer" width="1600" height="190"><img class="logo__dark" src="images/logo-wit.png" alt="" aria-hidden="true" width="1600" height="190"></a>
     <nav class="nav" aria-label="Hoofdmenu">{nav}</nav>
+    <button class="theme-toggle" type="button" aria-label="Donkere modus aan of uit" aria-pressed="false">
+      <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
 <!--LANG-->
     <button class="menu-toggle" aria-label="Menu openen" aria-expanded="false">&#9776;</button>
   </div>

@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#f4f4f4">
+  <meta name="theme-color" content="#f4f4f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+  <script>(function(){var t;try{t=localStorage.getItem("nsw-theme")}catch(e){}if(t!=="dark"&&t!=="light"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
   <title>About us | Natuursteenwijzer</title>
   <meta name="description" content="Natuursteenwijzer: specialist in cleaning, restoring and protecting natural stone since 1989. Expertise passed on from father to son.">
   <link rel="icon" href="../images/favicon.png" type="image/png">
@@ -19,8 +21,12 @@
 
 <header class="header">
   <div class="container">
-    <a href="index.html" class="logo"><img src="../images/logo.png" alt="Natuursteenwijzer" width="1600" height="200"></a>
+    <a href="index.html" class="logo"><img class="logo__light" src="../images/logo.png" alt="Natuursteenwijzer" width="1600" height="190"><img class="logo__dark" src="../images/logo-wit.png" alt="" aria-hidden="true" width="1600" height="190"></a>
     <nav class="nav" aria-label="Main menu"><a href="index.html">Home</a><a href="over-ons.html" class="active">About us</a><a href="natuursteensoorten.html">Stone types</a><a href="ons-werk.html">Our work</a><a href="contact.html" class="nav-cta">Contact</a></nav>
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+      <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
     <div class="lang">
       <button class="lang__btn" aria-haspopup="true" aria-expanded="false" aria-label="Choose language">
         <span class="lang__flag"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="gbtb"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbtb)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></span><span class="lang__globe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>

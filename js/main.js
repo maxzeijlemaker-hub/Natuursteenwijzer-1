@@ -14,6 +14,30 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
   }
 
+  // Donkere modus: volgt het apparaat, tenzij de bezoeker zelf kiest (wordt onthouden)
+  const themeBtn = document.querySelector(".theme-toggle");
+  const root = document.documentElement;
+  const applyTheme = (t) => {
+    root.setAttribute("data-theme", t);
+    if (themeBtn) themeBtn.setAttribute("aria-pressed", t === "dark");
+  };
+  applyTheme(root.getAttribute("data-theme") || "light");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try { localStorage.setItem("nsw-theme", next); } catch (e) {}
+    });
+  }
+  const mq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+  if (mq && mq.addEventListener) {
+    mq.addEventListener("change", (e) => {
+      let saved = null;
+      try { saved = localStorage.getItem("nsw-theme"); } catch (err) {}
+      if (!saved) applyTheme(e.matches ? "dark" : "light");
+    });
+  }
+
   // Taalkeuze
   const lang = document.querySelector(".lang");
   if (lang) {

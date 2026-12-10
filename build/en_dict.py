@@ -257,3 +257,5 @@ EN.update({
 KEEP |= {"WhatsApp"}
 
 EN.update({"Snel contact":"Quick contact","Bellen":"Call","Gratis offerte":"Free quote"})
+
+EN.update({"Donkere modus aan of uit":"Toggle dark mode"})
